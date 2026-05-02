@@ -2,17 +2,102 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Список задач</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todoist - Управление задачами</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
-    <h1>Мои задачи</h1>
-    <div id="task-form">
-        <input type="text" id="title" placeholder="Название задачи" required>
-        <textarea id="description" placeholder="Описание"></textarea>
-        <button onclick="addTask()">Добавить задачу</button>
+    <div class="container">
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>📋 Todoist</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <h3>Навигация</h3>
+                <ul class="nav-list">
+                    <li><a href="#" class="nav-item active" data-project="Входящие">📥 Входящие</a></li>
+                    <li><a href="#" class="nav-item" data-project="Сегодня">☀️ Сегодня</a></li>
+                    <li><a href="#" class="nav-item" data-project="Завтра">🌙 Завтра</a></li>
+                    <li><a href="#" class="nav-item" data-project="Завершённые">✓ Завершённые</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-section">
+                <h3>Проекты</h3>
+                <ul class="projects-list" id="projects-list">
+                    <!-- Проекты добавляются динамически -->
+                </ul>
+                <button class="btn-add-project" onclick="addProject()">+ Новый проект</button>
+            </div>
+        </aside>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 id="header-title">Входящие</h1>
+                <div class="header-actions">
+                    <button class="btn-filter" onclick="toggleFilter()">⚙️ Фильтр</button>
+                </div>
+            </header>
+
+            <!-- Форма добавления задачи -->
+            <div class="add-task-section">
+                <div class="task-input-group">
+                    <input 
+                        type="text" 
+                        id="title" 
+                        class="task-input" 
+                        placeholder="Добавьте задачу..."
+                        onkeypress="handleKeyPress(event)"
+                    >
+                    <button class="btn-add" onclick="addTask()">+</button>
+                </div>
+                
+                <div class="task-details" id="task-details" style="display: none;">
+                    <textarea 
+                        id="description" 
+                        class="task-description" 
+                        placeholder="Описание..."
+                    ></textarea>
+                    <div class="task-meta">
+                        <select id="priority" class="task-select">
+                            <option value="1">🔴 Высокий приоритет</option>
+                            <option value="2">🟡 Средний приоритет</option>
+                            <option value="3" selected>⚪ Низкий приоритет</option>
+                        </select>
+                        <input type="date" id="due-date" class="task-date">
+                        <select id="project" class="task-select">
+                            <option value="Входящие">Входящие</option>
+                            <option value="Работа">Работа</option>
+                            <option value="Личное">Личное</option>
+                            <option value="Учёба">Учёба</option>
+                        </select>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-save" onclick="addTask()">Добавить</button>
+                        <button class="btn-cancel" onclick="cancelAddTask()">Отмена</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Список задач -->
+            <div class="tasks-container">
+                <ul id="task-list" class="task-list">
+                    <!-- Задачи добавляются здесь -->
+                </ul>
+            </div>
+
+            <!-- Пустое состояние -->
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <div class="empty-icon">✨</div>
+                <p>Нет задач!</p>
+                <p class="empty-hint">Добавьте новую задачу, чтобы начать</p>
+            </div>
+        </main>
     </div>
-    <ul id="task-list"></ul>
+
     <script src="/static/js/app.js"></script>
 </body>
 </html>

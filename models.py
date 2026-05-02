@@ -17,6 +17,9 @@ class Task(Base):
     title = Column(String, index=True)
     description = Column(String)
     completed = Column(Boolean, default=False)
+    priority = Column(Integer, default=3)  # 1=высокий, 2=средний, 3=низкий
+    due_date = Column(DateTime, nullable=True)
+    project = Column(String, default="Входящие")
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
 Base.metadata.create_all(bind=engine)
