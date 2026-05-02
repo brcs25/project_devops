@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список задач</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>Мои задачи</h1>
+    <div id="task-form">
+        <input type="text" id="title" placeholder="Название задачи" required>
+        <textarea id="description" placeholder="Описание"></textarea>
+        <button onclick="addTask()">Добавить задачу</button>
+    </div>
+    <ul id="task-list"></ul>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
